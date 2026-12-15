@@ -390,7 +390,7 @@ function calc(){const t=T[L],s=sys(),U=N("u"),c=N("cos"),mat=$("mat").value;
  $("o3").innerHTML=row(t.dv,f(d),"V","big")+row("%",f(pp),"%")+`<div class="r"><span>3 % / 5 %</span><span class="${pp<=3?"ok":pp<=5?"":"bad"}">${pp<=3?"✔ ≤ 3 %":pp<=5?(L==="ar"?"⚠ تحقق من الحد الخاص بالدائرة":"⚠ vérifier la limite du circuit"):"✖ > 5 %"}</span></div>`+row("Iz",az,"A");}
  else $("o3").innerHTML=bad("أدخل جهداً وتياراً ومسافة ومقطعاً صالحاً أكبر من صفر.","Saisissez une tension, un courant, une longueur et une section valides.");
  const I4=N("i4");
- if(I4>0){const In=C.breaker(I4),sc=In?C.sByI(mat,In,s):null;$("o4").innerHTML=row(t.br,In?In:"—","A","big")+row(t.cv,$("lt").value,"")+row(t.cb,sc?sc:"—","mm²")+row(t.rcd,t.rcdv,"")+row(t.fg,"—","");}
+ if(I4>0){const In=C.breaker(I4),sc=In?C.sByI(mat,In,s):null;$("o4").innerHTML=row(t.br,In?In:"—","A","big")+row(t.cv,$("lt").value,"")+row(t.cb,sc?sc:"—","mm²")+row(t.rcd,t.rcdv,"");}
  else $("o4").innerHTML=bad("أدخل تياراً أكبر من صفر.","Saisissez un courant strictement positif.");
 }
 function lang(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
