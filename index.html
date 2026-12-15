@@ -283,7 +283,7 @@ function calc2(){const t=T[L],mat=$("mat").value;
  if(invalid){$("o6").innerHTML=`<div class="note">${L==="ar"?"يرجى إدخال قدرة وجهد أكبر من صفر، ومعامل قدرة بين 0 و1، ومردود بين 0 و100%.":"Saisissez une puissance et une tension positives, cos φ entre 0 et 1 et un rendement entre 0 et 100 %."}</div>`;}
  else {
  const r=C.motor(pm*1000,um,mc,me/100),sc=C.sByI(mat,r.I,3);
- $("o6").innerHTML=row(t.mi,f(r.I),"A","big")+row(t.mpe,f(r.Pe/1000),"kW")+row(t.mid,f(r.Id,0),"A")+row(t.miy,f(r.Iy,0),"A")+row(t.mct,r.K||"—","A")+row(t.mth,f(r.I),"A")+row(t.mbr,"—","")+row(t.mfu,"—","")+row(t.mcb,sc||"—","mm²");
+ $("o6").innerHTML=row(t.mi,f(r.I),"A","big")+row(t.mpe,f(r.Pe/1000),"kW")+row(t.mid,f(r.Id,0),"A")+row(t.miy,f(r.Iy,0),"A")+row(t.mct,r.K||"—","A")+row(t.mth,f(r.I),"A")+row(t.mcb,sc||"—","mm²");
  }
  const area=N("sa"),lm=N("lm"),lw=N("lw"),cu=N("cu2"),mf=N("mf"),room=+ $("rm").value;
  if(N("u")>0&&area>0&&lm>0&&lw>0&&cu>0&&cu<=1&&mf>0&&mf<=1&&room>0){
@@ -348,19 +348,19 @@ function calc4(){
  const ohm=C.ohm(u,i,rr);
  $("o10d").innerHTML=ohm?row("U",f(ohm.U),"V")+row("I",f(ohm.I),"A")+row("R",f(ohm.R),"Ω")+row("P",f(ohm.P),"W","big"):"<div class=note>"+t.ohn+"</div>";
  const q=N("cq")*1000,uc=N("cuu"),hz=N("cf"),ph=+$("cph").value,conn=$("cconn").value,Cph=C.capBank(q,uc,hz,ph,conn);
- if(Cph!==null){$("o10e").innerHTML=row("C / phase",f(Cph*1e6,1),"µF","big")+row("Q",f(q/1000),"kvar")+row("f",f(hz),"Hz");}
+ if(Cph!==null){$("o10e").innerHTML=row(L==="ar"?"السعة لكل طور":"Capacité / phase",f(Cph*1e6,1),"µF","big")+row("Q",f(q/1000),"kvar")+row("f",f(hz),"Hz");}
  else $("o10e").innerHTML="";
  const rho=N("erho"),len=N("elen"),dia=N("edia")/1000,re=C.earthRod(rho,len,dia);
- if(re!==null){$("o10f").innerHTML=row("R terre estimée",f(re),"Ω","big");}
+ if(re!==null){$("o10f").innerHTML=row(L==="ar"?"مقاومة التأريض المقدرة":"Résistance de terre estimée",f(re),"Ω","big");}
  else $("o10f").innerHTML="";
  const su=N("su"),z=N("sz"),icc=C.shortCircuit(su,z);
  $("o10g").innerHTML=icc!==null?row("Icc ≈ U / Z",f(icc),"A","big"):"";
  const kva=N("tkva"),up=N("tpri"),us=N("tsec"),phase=+$("tph").value,tr=C.transformer(kva,up,us,phase);
- if(tr){$("o10h").innerHTML=row("I primaire",f(tr.ip),"A","big")+row("I secondaire",f(tr.is),"A")+row("S",f(kva),"kVA");}
+ if(tr){$("o10h").innerHTML=row(L==="ar"?"تيار الملف الابتدائي":"Courant primaire",f(tr.ip),"A","big")+row(L==="ar"?"تيار الملف الثانوي":"Courant secondaire",f(tr.is),"A")+row(L==="ar"?"القدرة الاسمية":"Puissance nominale",f(kva),"kVA");}
  else $("o10h").innerHTML="";
  const vl=N("vline"),bc=N("balcos"),loads=[N("pa"),N("pb"),N("pc")],bal=C.balance(vl,bc,loads);
  if(bal){const iph=bal.currents;
-   $("o10i").innerHTML=row("L1",f(iph[0]),"A")+row("L2",f(iph[1]),"A")+row("L3",f(iph[2]),"A")+row("Moyenne",f(bal.average),"A")+row("Déséquilibre estimé",f(bal.unbalance)," %","big")+row("Courant neutre estimé",f(bal.neutral),"A");
+   $("o10i").innerHTML=row("L1",f(iph[0]),"A")+row("L2",f(iph[1]),"A")+row("L3",f(iph[2]),"A")+row(L==="ar"?"المتوسط":"Moyenne",f(bal.average),"A")+row(L==="ar"?"اختلال التوازن المقدر":"Déséquilibre estimé",f(bal.unbalance)," %","big")+row(L==="ar"?"تيار المحايد المقدر":"Courant neutre estimé",f(bal.neutral),"A");
  } else $("o10i").innerHTML="<div class='note'>"+(L==="ar"?"تحقق من جهد موجب، ومعامل قدرة بين 0 و1، وقدرات غير سالبة مع وجود حمل واحد على الأقل.":"Vérifiez une tension positive, un cos φ entre 0 et 1 et des puissances non négatives avec au moins une charge.")+"</div>";
 }
 let L="fr";const $=i=>document.getElementById(i),N=i=>{const v=Number.parseFloat($(i).value);return Number.isFinite(v)?v:0};
